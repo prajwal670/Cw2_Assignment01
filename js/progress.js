@@ -10,7 +10,16 @@ document.addEventListener("DOMContentLoaded",()=>{
   document.getElementById("latestWeight").textContent=latest?Number(latest.weight).toFixed(1):"—";
   const change=latest&&first?Number(latest.weight)-Number(first.weight):null;
   document.getElementById("weightChange").textContent=change===null?"—":(change>0?"+":"")+change.toFixed(1);
-  history.replaceChildren();[...entries].reverse().forEach(item=>{const row=document.createElement("div");row.className="weight-entry";const d=document.createElement("span"),w=document.createElement("strong");d.textContent=new Date(item.date+"T12:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});w.textContent=Number(item.weight).toFixed(1)+" kg";row.append(d,w);history.append(row);});
+  history.replaceChildren();[...entries].reverse().forEach(item=>{
+   const row=document.createElement("div");row.className="weight-entry";
+   const d=document.createElement("span"),right=document.createElement("span"),w=document.createElement("strong"),del=document.createElement("button");
+   d.textContent=new Date(item.date+"T12:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+   right.className="d-inline-flex align-items-center gap-2";
+   w.textContent=Number(item.weight).toFixed(1)+" kg";
+   del.type="button";del.className="btn btn-sm btn-outline-danger py-0 px-2";del.textContent="×";
+   del.addEventListener("click",()=>{entries=entries.filter(x=>x.date!==item.date);try{localStorage.setItem("nutriplanWeights",JSON.stringify(entries));}catch(e){}render();showToast("Weight entry deleted.");});
+   right.append(w,del);row.append(d,right);history.append(row);
+  });
   document.getElementById("chartEmpty").classList.toggle("d-none",entries.length>0);
   if(chart)chart.destroy();
   if(entries.length&&window.Chart){chart=new Chart(document.getElementById("weightChart"),{type:"line",data:{labels:entries.map(x=>new Date(x.date+"T12:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short"})),datasets:[{label:"Weight (kg)",data:entries.map(x=>Number(x.weight)),borderColor:"#247a50",backgroundColor:"rgba(36,122,80,.12)",fill:true,tension:.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:false}}}});}
@@ -21,3 +30,4 @@ document.addEventListener("DOMContentLoaded",()=>{
   try{localStorage.setItem("nutriplanWeights",JSON.stringify(entries));}catch(e){}render();weightEl.value="";form.classList.remove("was-validated");showToast("Weight update saved.");});
  document.getElementById("clearWeights").addEventListener("click",()=>{entries=[];try{localStorage.removeItem("nutriplanWeights");}catch(e){}render();showToast("Weight history cleared.");});render();
 });
+
