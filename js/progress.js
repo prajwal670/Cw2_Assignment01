@@ -20,11 +20,12 @@ document.addEventListener("DOMContentLoaded",()=>{
    del.addEventListener("click",()=>{entries=entries.filter(x=>x.date!==item.date);try{localStorage.setItem("nutriplanWeights",JSON.stringify(entries));}catch(e){}render();showToast("Weight entry deleted.");});
    right.append(w,del);row.append(d,right);history.append(row);
   });
-  document.getElementById("chartEmpty").classList.toggle("d-none",entries.length>0);
-  if(chart)chart.destroy();
-  if(entries.length&&window.Chart){chart=new Chart(document.getElementById("weightChart"),{type:"line",data:{labels:entries.map(x=>new Date(x.date+"T12:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short"})),datasets:[{label:"Weight (kg)",data:entries.map(x=>Number(x.weight)),borderColor:"#247a50",backgroundColor:"rgba(36,122,80,.12)",fill:true,tension:.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:false}}}});}
-  document.getElementById("clearWeights").classList.toggle("d-none",!entries.length);
- }
+  const emptyEl=document.getElementById("chartEmpty");
+emptyEl.classList.toggle("d-none",entries.length>0);
+if(chart)chart.destroy();
+if(typeof Chart==="undefined"){emptyEl.textContent="Chart unavailable offline — your weight entries are still saved below.";emptyEl.classList.remove("d-none");}
+else if(entries.length){chart=new Chart(document.getElementById("weightChart"),{type:"line",data:{labels:entries.map(x=>new Date(x.date+"T12:00:00").toLocaleDateString(undefined,{day:"numeric",month:"short"})),datasets:[{label:"Weight (kg)",data:entries.map(x=>Number(x.weight)),borderColor:"#247a50",backgroundColor:"rgba(36,122,80,.12)",fill:true,tension:.3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:false}}}});}
+}
  form.addEventListener("submit",e=>{e.preventDefault();if(!form.checkValidity()){form.classList.add("was-validated");return;}
   const entry={date:dateEl.value,weight:Number(weightEl.value)};const existing=entries.findIndex(x=>x.date===entry.date);if(existing>=0)entries[existing]=entry;else entries.push(entry);
   try{localStorage.setItem("nutriplanWeights",JSON.stringify(entries));}catch(e){}render();weightEl.value="";form.classList.remove("was-validated");showToast("Weight update saved.");});
