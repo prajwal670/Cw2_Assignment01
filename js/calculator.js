@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const goalName={lose:"gradual weight loss",maintain:"weight maintenance",gain:"gradual weight gain"}[goal];
   document.getElementById("planMessage").textContent=`Your estimated maintenance energy is about ${Math.round(maintenance).toLocaleString()} kcal per day. Your selected goal is ${goalName}. This is a general estimate, not a prescribed target.`;
   document.getElementById("planResults").classList.remove("d-none");
+  if(typeof showSuggestions==="function")showSuggestions(goal,document.getElementById("diet").value,document.getElementById("cuisine").value,calories); // from plan-suggestions.js
   try{localStorage.setItem("nutriplanProfile",JSON.stringify({age,sex,height,weight,target,activity,goal,calories,bmi:+bmi.toFixed(1)}));}catch(err){}
   document.getElementById("planResults").scrollIntoView({behavior:"smooth",block:"center"});showToast("Your nutrition estimate is ready!");
  });
