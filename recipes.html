@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>NutriPlan | Eat Smart, Live Well</title>
-
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -58,12 +58,10 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="about.html">About</a>
+                        <a class="nav-link" href="contact.html">Contact</a>
                     </li>
 
-                    <li class="nav-item ms-lg-2">
-                        <a class="btn btn-green btn-sm px-4" href="planner.html">Build my plan ↗</a>
-                    </li>
+                   <li class="nav-item ms-lg-2 auth-nav" id="authNav"><a class="nav-link d-inline-block" href="account.html">Log in</a> <a class="btn btn-green btn-sm px-4" href="account.html#signup">Sign up</a></li>
 
                 </ul>
             </div>
@@ -80,7 +78,7 @@
 
                 <h1>Fresh ideas, <span>made simple.</span></h1>
 
-                <p>Browse quick meal inspiration and search by recipe name or ingredient.</p>
+                <p>English, Indian and Nepali favourites plus everyday healthy meals. Search, filter by cuisine and click any dish for the full recipe.</p>
 
             </div>
         </section>
@@ -99,87 +97,17 @@
                     </div>
                 </div>
 
-                <div class="row g-4" id="recipeGrid">
-
-                    <div class="col-sm-6 col-lg-4 recipe-item" data-search="avocado toast breakfast egg">
-                        <article class="recipe-card">
-                            <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=80" alt="Avocado toast">
-
-                            <div class="p-3">
-                                <span class="meal-type">BREAKFAST</span>
-                                <h3>Avocado toast</h3>
-                                <p>Wholegrain toast topped with avocado and egg.</p>
-                                <small>⏱ 10 min · Approx. 280 kcal</small>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="col-sm-6 col-lg-4 recipe-item" data-search="chickpea salad lunch vegetarian">
-                        <article class="recipe-card">
-                            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Fresh salad bowl">
-
-                            <div class="p-3">
-                                <span class="meal-type">LUNCH</span>
-                                <h3>Rainbow chickpea salad</h3>
-                                <p>Chickpeas, crunchy vegetables and a lemon dressing.</p>
-                                <small>⏱ 15 min · Approx. 410 kcal</small>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="col-sm-6 col-lg-4 recipe-item" data-search="pasta tomato vegetarian dinner">
-                        <article class="recipe-card">
-                            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=80" alt="Vegetable pasta">
-
-                            <div class="p-3">
-                                <span class="meal-type">DINNER</span>
-                                <h3>Garden pasta</h3>
-                                <p>Pasta tossed with tomatoes, herbs and greens.</p>
-                                <small>⏱ 25 min · Approx. 460 kcal</small>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="col-sm-6 col-lg-4 recipe-item" data-search="yoghurt berry snack fruit">
-                        <article class="recipe-card">
-                            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80" alt="Yoghurt and berries">
-
-                            <div class="p-3">
-                                <span class="meal-type">SNACK</span>
-                                <h3>Berry yoghurt pot</h3>
-                                <p>A quick mix of yoghurt, fruit and crunchy seeds.</p>
-                                <small>⏱ 5 min · Approx. 200 kcal</small>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="col-sm-6 col-lg-4 recipe-item" data-search="salmon greens rice dinner fish">
-                        <article class="recipe-card">
-                            <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=80" alt="Salmon with greens">
-
-                            <div class="p-3">
-                                <span class="meal-type">DINNER</span>
-                                <h3>Salmon & greens</h3>
-                                <p>Oven-baked salmon with greens and rice.</p>
-                                <small>⏱ 25 min · Approx. 520 kcal</small>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="col-sm-6 col-lg-4 recipe-item" data-search="oats banana breakfast porridge">
-                        <article class="recipe-card">
-                            <img src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=700&q=80" alt="Oatmeal breakfast">
-
-                            <div class="p-3">
-                                <span class="meal-type">BREAKFAST</span>
-                                <h3>Banana oat bowl</h3>
-                                <p>Warm oats with banana, cinnamon and nuts.</p>
-                                <small>⏱ 10 min · Approx. 350 kcal</small>
-                            </div>
-                        </article>
-                    </div>
-
+                <div class="cuisine-filters" role="group" aria-label="Filter by cuisine">
+                    <button type="button" class="filter-btn active" data-cuisine="all" aria-pressed="true">All</button>
+                    <button type="button" class="filter-btn" data-cuisine="English" aria-pressed="false">English</button>
+                    <button type="button" class="filter-btn" data-cuisine="Indian" aria-pressed="false">Indian</button>
+                    <button type="button" class="filter-btn" data-cuisine="Nepali" aria-pressed="false">Nepali</button>
+                    <button type="button" class="filter-btn" data-cuisine="Everyday" aria-pressed="false">Everyday</button>
                 </div>
+                <p id="recipeCount" class="text-center small-muted" aria-live="polite"></p>
+
+                <!-- Recipe cards are created by recipes.js from the RECIPES list in recipe-data.js -->
+                <div class="row g-4" id="recipeGrid"></div>
 
                 <p id="noRecipes" class="text-center small-muted d-none mt-4">No recipes found. Try another search.</p>
 
@@ -198,7 +126,7 @@
 
             <p class="mb-0">Eat smart. Live well. © <span class="year"></span> NutriPlan</p>
 
-            <a href="#top" class="back-top">Back to top ↑</a>
+            <span class="footer-links"><a href="about.html" class="back-top">About us</a> <a href="contact.html" class="back-top">Contact</a></span> <a href="#top" class="back-top">Back to top ↑</a>
 
         </div>
 
@@ -207,6 +135,42 @@
         </div>
 
     </footer>
+
+
+    <!-- Recipe pop-up: one modal, filled in by recipes.js when a card is clicked -->
+    <div class="modal fade" id="recipeModal" tabindex="-1" aria-labelledby="recipeTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content recipe-modal">
+                <img id="recipeImage" class="recipe-modal-img" src="" alt="">
+                <div id="recipeImageTile" class="recipe-tile recipe-modal-img" hidden></div>
+                <div class="modal-header">
+                    <div>
+                        <span id="recipeType" class="meal-type"></span>
+                        <h2 class="modal-title h3" id="recipeTitle">Recipe</h2>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul id="recipeFacts" class="recipe-facts"></ul>
+                    <div class="row g-4">
+                        <div class="col-md-5">
+                            <h3 class="h5">Ingredients</h3>
+                            <ul id="recipeIngredients" class="recipe-ingredients"></ul>
+                        </div>
+                        <div class="col-md-7">
+                            <h3 class="h5">Method</h3>
+                            <ol id="recipeMethod" class="recipe-method"></ol>
+                        </div>
+                    </div>
+                    <p id="recipeTip" class="recipe-tip"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Close</button>
+                    <button type="button" id="addToDiary" class="btn btn-green">Add to my food diary +</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div class="toast-container position-fixed bottom-0 end-0 p-3">
         <div id="siteToast" class="toast" role="status" aria-live="polite">
@@ -226,7 +190,8 @@
 <script src="js/vendor/jquery-3.7.1.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="js/main.js"></script>
-    <script src="js/recipes.js"></script>
+    <script src="js/recipe-data.js"></script>
+<script src="js/recipes.js"></script>
 
 </body>
 </html>
