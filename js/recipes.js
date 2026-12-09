@@ -7,7 +7,7 @@ $(function () {
   var currentRecipe = null;
   var modal = new bootstrap.Modal(document.getElementById('recipeModal'));
 
-  // ---------- 1. Build one card ----------
+  // ---------- 1. Build one card -------
   // Recipes with a photo show it; the rest show a coloured tile with the cuisine name.
   function makePicture(recipe) {
     if (recipe.image) {
