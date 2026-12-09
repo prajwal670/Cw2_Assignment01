@@ -108,8 +108,10 @@ function showSuggestions(goal, diet, cuisine, calories) {
   });
   var picks = favourites.concat(others).slice(0, 6);
 
-  showRecipes(picks);
-  $('#recipesIntro').text('Picked for your goal, food preference and favourite cuisine.');
+  var $recipes = $('#suggestRecipes').empty();
+  $.each(picks, function (i, recipe) {
+    $recipes.append($('<div class="col-sm-6 col-md-4"></div>').append(makeRecipeLink(recipe)));
+  });
 
   // Reveal with an animation: the card slides down, then the chips pop in one by one
   $('#planSuggestions').prop('hidden', false).hide().slideDown(400, function () {
@@ -124,21 +126,18 @@ function showSuggestions(goal, diet, cuisine, calories) {
   showWeekPlan(weekPlan);
 }
 
-// Put recipe cards in the "Recipes to try" box
-function showRecipes(picks) {
-  var $recipes = $('#suggestRecipes').empty();
-  $.each(picks, function (i, recipe) {
-    $recipes.append($('<div class="col-sm-6 col-md-4"></div>').append(makeRecipeLink(recipe)));
-  });
-}
-
 // A clickable recipe card – recipes.html#id opens that recipe's pop-up
 function makeRecipeLink(recipe) {
   var $link = $('<a class="suggest-recipe"></a>').attr('href', 'recipes.html#' + recipe.id);
+  var $tile = $('<div class="recipe-tile"></div>').addClass('tile-' + recipe.cuisine.toLowerCase()).text(recipe.cuisine);
   if (recipe.image) {
-    $link.append($('<img alt="">').attr('src', recipe.image));
+    var $img = $('<img alt="">');
+    // If the photo file is missing, show the coloured tile instead
+    $img.on('error', function () { $(this).replaceWith($tile); });
+    $img.attr('src', recipe.image);
+    $link.append($img);
   } else {
-    $link.append($('<div class="recipe-tile"></div>').addClass('tile-' + recipe.cuisine.toLowerCase()).text(recipe.cuisine));
+    $link.append($tile);
   }
   $link.append($('<strong></strong>').text(recipe.name));
   $link.append($('<small></small>').text(recipe.type + ' · ' + recipe.time + ' min · ' + recipe.kcal + ' kcal'));
@@ -174,7 +173,7 @@ function buildWeekPlan(settings) {
     var meals = {};
     $.each(MEALS, function (m, meal) {
       var list = choices[meal];
-      if (list.length) meals[meal] = list[d % list.length].id;   // cycle through the list (skip if no recipe fits)
+      meals[meal] = list[d % list.length].id;   // cycle through the list
     });
     days.push({ day: dayName, meals: meals });
   });
@@ -252,19 +251,8 @@ $(function () {
     var weekPlan = buildWeekPlan(saved.settings);
     saveWeekPlan(weekPlan);
     showWeekPlan(weekPlan);
-    if (typeof showToast === 'function') showToast('New meals picked for your week.');
+    showToast('New meals picked for your week.');
   });
-
-  // "Recipes to try" shows straight away: one breakfast, lunch and dinner idea, plus three more
-  if (typeof RECIPES !== 'undefined') {
-    var starters = [];
-    $.each(MEALS, function (i, meal) {
-      var sameMeal = shuffle(RECIPES.filter(function (r) { return r.type === meal; }));
-      if (sameMeal.length) starters.push(sameMeal[0]);
-    });
-    var rest = shuffle(RECIPES.filter(function (r) { return starters.indexOf(r) === -1; }));
-    showRecipes(starters.concat(rest).slice(0, 6));
-  }
 
   // A plan made earlier is still shown when the user comes back
   var saved = loadWeekPlan();
