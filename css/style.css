@@ -958,128 +958,222 @@ h4,
   background: #f3faf6;
 }
 
-/* Contact and account pages */
- .field-error {
-   color: #b42318;
-   font-size: .82rem;
-   margin-top: 4px;
- }
+/* ===== Contact page ===== */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  background: var(--green);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  z-index: 2000;
+}
+.skip-link:focus {
+  left: 8px;
+}
 
- /* Hide the error space when there is no error */
- .field-error:empty {
-   display: none;
- }
+.field-error {
+  color: #b42318;
+  font-size: 0.82rem;
+  margin-top: 4px;
+}
+.field-error:empty {
+  display: none;
+}
 
- /* Red 'Please fix the following' box (contact page) */
- .error-summary {
-   border: 2px solid #b42318;
-   border-radius: 14px;
-   padding: 16px 20px;
-   margin-bottom: 22px;
-   background: #fff5f4;
- }
+.error-summary {
+  border: 2px solid #b42318;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 22px;
+  background: #fff5f4;
+}
+.error-summary h2 {
+  font-size: 1.05rem;
+  color: #b42318;
+  margin: 0 0 8px;
+}
+.error-summary ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.error-summary a {
+  color: #b42318;
+  font-weight: 600;
+}
 
- /* Heading in the error box */
- .error-summary h2 {
-   font-size: 1.05rem;
-   color: #b42318;
-   margin: 0 0 8px;
- }
+fieldset legend {
+  font-size: 0.84rem;
+}
 
- /* List of errors */
- .error-summary ul {
-   margin: 0;
-   padding-left: 18px;
- }
+.request-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.request-item {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.request-item strong,
+.request-item span,
+.request-item small {
+  display: block;
+}
+.request-item span,
+.request-item small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.request-item p {
+  margin: 6px 0;
+  font-size: 0.88rem;
+}
 
- /* Each error is a link to its field */
- .error-summary a {
-   color: #b42318;
-   font-weight: 600;
- }
+/* Clear focus outline for keyboard users on every link and button */
+a:focus-visible,
+button:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
 
- .account-section {
-   background: var(--cream);
- }
-
- /* Pale green bar holding the two tabs (50/50 grid) */
- .account-tabs {
-   display: grid;
-   grid-template-columns: 1fr 1fr;
-   gap: 6px;
-   background: var(--green-light);
-   padding: 5px;
-   border-radius: 14px;
- }
-
- /* Each tab button */
- .account-tab {
-   border: 0;
-   background: transparent;
-   padding: 10px;
-   border-radius: 10px;
-   font-weight: 700;
-   color: var(--muted);
-   transition: background-color .2s, color .2s;
- }
-
- /* Selected tab turns white and looks raised */
- .account-tab.active {
-   background: #fff;
-   color: var(--green-dark);
-   box-shadow: 0 3px 10px rgba(0, 0, 0, .06);
- }
-
- /* Hide the message box when it is empty */
- .form-message:empty {
-   display: none;
- }
-
- /* Message box (e.g. 'Email or password is incorrect') */
- .form-message {
-   padding: 10px 14px;
-   border-radius: 10px;
-   margin-bottom: 14px;
-   font-size: .88rem;
- }
-
- /* Red colours for the message box m*/
- .form-message.error {
-   background: #fff5f4;
-   color: #b42318;
-   border: 1px solid #f4c7c1;
- }
-
-/* Planner page: Log in / Sign up links in the nav */
+/* ===== Navigation: log in / sign up ===== */
 .auth-nav {
   display: flex;
   align-items: center;
   gap: 8px;
 }
+.nav-greeting {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--green-dark);
+}
 
-/* Footer: About us / Contact links */
+/* ===== Footer links ===== */
 .footer-links {
   display: flex;
-  flex-wrap: wrap;
   gap: 16px;
 }
 
-/* Planner page: suggested foods and recipes card */
+/* ===== Account page (log in / sign up) ===== */
+.account-section {
+  background: var(--cream);
+}
+.account-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--green-light);
+  padding: 5px;
+  border-radius: 14px;
+}
+.account-tab {
+  border: 0;
+  background: transparent;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.account-tab.active {
+  background: #fff;
+  color: var(--green-dark);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+.form-message:empty {
+  display: none;
+}
+.form-message {
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-size: 0.88rem;
+}
+.form-message.error {
+  background: #fff5f4;
+  color: #b42318;
+  border: 1px solid #f4c7c1;
+}
+
+/* ===== Recipe cards and pop-up ===== */
+.recipe-item {
+  cursor: pointer;
+}
+.recipe-modal {
+  border: 0;
+  border-radius: 22px;
+  overflow: hidden;
+}
+.recipe-modal-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+.recipe-facts {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.recipe-facts li {
+  background: var(--green-light);
+  color: var(--green-dark);
+  border-radius: 30px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.recipe-ingredients {
+  padding-left: 18px;
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+.recipe-method {
+  padding-left: 20px;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+.recipe-method li {
+  margin-bottom: 8px;
+}
+.recipe-tip {
+  background: #fff7ed;
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: #72533c;
+  font-size: 0.88rem;
+  margin: 10px 0 0;
+}
+
+/* ===== Diet planner suggestions ===== */
 .suggestions-card {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 22px;
   padding: 28px;
-  box-shadow: 0 14px 45px rgba(36, 67, 44, 0.055);
 }
 .suggestions-card h3 {
   font-weight: 800;
-  margin: 0 0 6px;
 }
 .food-chips {
   list-style: none;
   padding: 0;
-  margin: 14px 0 0;
+  margin: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -1087,15 +1181,118 @@ h4,
 .food-chips li {
   background: var(--green-light);
   color: var(--green-dark);
-  border-radius: 30px;
   padding: 7px 14px;
-  font-size: 0.8rem;
-  font-weight: 700;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.suggest-recipe {
+  display: block;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.suggest-recipe:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(38, 65, 42, 0.1);
+  color: var(--ink);
+}
+.suggest-recipe img {
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+}
+.suggest-recipe strong,
+.suggest-recipe small {
+  display: block;
+  padding: 0 12px;
+}
+.suggest-recipe strong {
+  padding-top: 10px;
+  font-size: 0.92rem;
+}
+.suggest-recipe small {
+  color: var(--muted);
+  font-size: 0.75rem;
+  padding-bottom: 12px;
 }
 
-/* Planner page: 7-day meal plan */
+@media (max-width: 991px) {
+  .auth-nav {
+    padding: 8px 0;
+  }
+}
+
+/* ===== Cuisine filters (recipes page) ===== */
+.cuisine-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.filter-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  min-height: 44px;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.filter-btn:hover {
+  border-color: var(--green);
+}
+.filter-btn.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+/* Coloured tile used when a recipe has no photo */
+.recipe-tile {
+  display: grid;
+  place-items: center;
+  height: 190px;
+  color: #fff;
+  font: 800 1.6rem var(--heading);
+  letter-spacing: -0.5px;
+}
+.tile-english {
+  background: linear-gradient(135deg, #2f4f7f, #5476a8);
+}
+.tile-indian {
+  background: linear-gradient(135deg, #d9731a, #f0a742);
+}
+.tile-nepali {
+  background: linear-gradient(135deg, #a3262f, #d2494f);
+}
+.tile-everyday {
+  background: linear-gradient(135deg, #185b3a, #3f9a6a);
+}
+.recipe-modal-img.recipe-tile {
+  height: 160px;
+  font-size: 2rem;
+}
+.suggest-recipe .recipe-tile {
+  height: 110px;
+  font-size: 1.2rem;
+}
+
+/* ===== Weekly meal plan (planner page) ===== */
 .week-plan-card {
-  background: #fbfcf9;
+  background: #fff;
   border: 1px solid var(--line);
   border-radius: 22px;
   padding: 28px;
@@ -1104,78 +1301,31 @@ h4,
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  flex-wrap: wrap;
   gap: 16px;
+  flex-wrap: wrap;
   margin-bottom: 20px;
 }
 .week-plan-head h3 {
   font-weight: 800;
-  margin: 0 0 4px;
 }
 .week-days {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
 }
-/* Recipe cards in the suggestions card (made by makeRecipeLink) */
-.suggest-recipe {
-  display: block;
-  height: 100%;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  overflow: hidden;
-  text-decoration: none;
-  color: var(--ink);
-  transition: 0.2s;
-}
-.suggest-recipe:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(38, 65, 42, 0.09);
-  color: var(--ink);
-}
-.suggest-recipe img,
-.recipe-tile {
-  width: 100%;
-  height: 110px;
-  object-fit: cover;
-}
-.recipe-tile {
-  display: grid;
-  place-items: center;
-  font: 700 0.85rem var(--heading);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-.tile-english { background: #eef3fc; color: #4a64a8; }
-.tile-indian  { background: #fff0e7; color: #c4612d; }
-.tile-nepali  { background: #e9f4e9; color: var(--green-dark); }
-.suggest-recipe strong,
-.suggest-recipe small {
-  display: block;
-  padding: 0 14px;
-}
-.suggest-recipe strong {
-  font-size: 0.9rem;
-  margin-top: 12px;
-}
-.suggest-recipe small {
-  color: var(--muted);
-  font-size: 0.72rem;
-  margin: 4px 0 14px;
-}
-
-/* One day of the 7-day plan (made by showWeekPlan) */
 .week-day {
-  background: #fff;
   border: 1px solid var(--line);
-  border-radius: 15px;
+  border-radius: 16px;
   padding: 16px;
+  background: #fbfcf9;
+  display: flex;
+  flex-direction: column;
 }
 .week-day h4 {
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 800;
-  margin: 0 0 10px;
+  color: var(--green-dark);
+  margin-bottom: 10px;
 }
 .week-meals {
   list-style: none;
@@ -1184,60 +1334,50 @@ h4,
   display: flex;
   flex-direction: column;
   gap: 10px;
+  flex: 1;
 }
-.week-meals li a {
-  display: block;
+.week-meals li {
+  display: flex;
+  flex-direction: column;
+}
+.week-meal-type {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--orange);
+  letter-spacing: 0.5px;
+}
+.week-meals a {
   color: var(--ink);
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   text-decoration: none;
 }
-.week-meals li a:hover {
+.week-meals a:hover {
   color: var(--green);
   text-decoration: underline;
 }
-.week-meals li small {
+.week-meals small {
   color: var(--muted);
-  font-size: 0.72rem;
-}
-.week-meal-type {
-  display: block;
-  color: var(--orange);
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
+  font-size: 0.75rem;
 }
 .week-total {
-  font-size: 0.78rem;
   font-weight: 700;
+  font-size: 0.85rem;
   margin: 0 0 6px;
 }
 .week-bar {
-  height: 7px;
+  height: 8px;
   background: #e5ebe3;
-  border-radius: 20px;
+  border-radius: 10px;
   overflow: hidden;
 }
 .week-bar span {
   display: block;
   height: 100%;
   background: var(--green);
-  border-radius: 20px;
+  border-radius: 10px;
 }
 .week-note {
-  display: block;
   color: var(--muted);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   margin-top: 6px;
-}
-
-@media (max-width: 575px) {
-  .suggestions-card,
-  .week-plan-card {
-    padding: 21px;
-  }
-  .week-plan-head .btn {
-    width: 100%;
-  }
-}
