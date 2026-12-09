@@ -87,11 +87,7 @@ The website is responsive to screen sizes with the help of Bootstrap and CSS. Th
 
 Name of the project: NutriPlan – Diet Planner & Nutrition Tracking Website
 
-**Chapter:** 3 – Introduction to HTML5 Elements
-
 Project Type: Group Coursework.
-
-**Developed by:** The Student Factory.**Developed by the Student Factory is the one.
 
 **GitHub Repository:** https://github.com/prajwal670/Cw2_Assignment01
 
